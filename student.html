@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="중학생을 위한 AI 바이브코딩 게임 아이디어, 기획서, 출시카드 제작 도구">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f8bd0b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26' font-family='Arial' font-weight='800' fill='%23142a3e'%3EAI%3C/text%3E%3C/svg%3E">
+  <title>나만의 AI 게임 개발 연구소</title>
+  <style>
+    :root {
+      --navy: #142a3e;
+      --blue: #1a4c7c;
+      --accent: #05959e;
+      --page: #f2f2f2;
+      --card: #ffffff;
+      --support: #b2d0d2;
+      --hint: #f9e0c7;
+      --highlight: #f8bd0b;
+      --divider: #d3d8dc;
+      --muted: rgb(20 42 62 / 68%);
+      --danger: #b7453d;
+      --shadow: 0 18px 50px rgb(20 42 62 / 10%);
+      --soft-shadow: 0 8px 24px rgb(20 42 62 / 8%);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 11px;
+      --content-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--page);
+      color: var(--navy);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .58; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 4px solid rgb(5 149 158 / 28%);
+      outline-offset: 3px;
+    }
+    img { max-width: 100%; }
+    [hidden] { display: none !important; }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      translate: 0 -160%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .skip-link:focus { translate: 0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgb(20 42 62 / 12%);
+      background: rgb(242 242 242 / 94%);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(calc(100% - 32px), var(--content-width));
+      min-height: 76px;
+      margin: 0 auto;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: max-content;
+      color: var(--navy);
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 174px;
+      width: 174px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .brand-mark img {
+      display: block;
+      width: 174px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: var(--blue);
+      font-size: .92rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-link:hover { border-color: var(--support); background: rgb(178 208 210 / 42%); }
+
+    main { width: min(calc(100% - 32px), var(--content-width)); margin: 0 auto; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(330px, .94fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      min-height: 620px;
+      padding: 64px 0 48px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: .92rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--highlight);
+    }
+    .hero h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2.55rem, 5.2vw, 4.9rem);
+      font-weight: 950;
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-copy > p {
+      max-width: 680px;
+      margin: 22px 0 28px;
+      color: var(--blue);
+      font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 440px;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .hero-visual::before,
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-visual::before { width: 180px; height: 180px; top: -70px; right: -50px; background: var(--support); }
+    .hero-visual::after { width: 110px; height: 110px; bottom: -45px; left: -30px; background: var(--hint); }
+    .hero-visual img { position: relative; z-index: 1; width: min(100%, 520px); max-height: 390px; object-fit: contain; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 18px;
+      border: 1px solid var(--blue);
+      border-radius: var(--radius-sm);
+      background: var(--blue);
+      color: #fff;
+      font-weight: 850;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgb(26 76 124 / 16%);
+      transition: translate 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+    .button:hover { translate: 0 -2px; box-shadow: 0 10px 20px rgb(26 76 124 / 18%); }
+    .button.secondary { border-color: var(--accent); background: var(--support); color: var(--navy); box-shadow: none; }
+    .button.ghost { border-color: var(--divider); background: var(--card); color: var(--blue); box-shadow: none; }
+    .button.highlight { border-color: var(--highlight); background: var(--highlight); color: var(--navy); box-shadow: 0 6px 14px rgb(248 189 11 / 18%); }
+    .button.danger { border-color: rgb(183 69 61 / 35%); background: #fff; color: var(--danger); box-shadow: none; }
+    .button.small { min-height: 40px; padding: 8px 13px; font-size: .92rem; }
+
+    .activity-overview { padding: 14px 0 84px; }
+    .section-heading { max-width: 760px; margin-bottom: 24px; }
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -.045em;
+    }
+    .section-heading p { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; }
+    .activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 285px;
+      padding: 24px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      box-shadow: var(--soft-shadow);
+    }
+    .activity-card:nth-child(2) { background: var(--hint); }
+    .activity-card:nth-child(3) { background: var(--support); }
+    .step-label { color: var(--accent); font-size: .88rem; font-weight: 950; letter-spacing: .1em; }
+    .activity-card h3 { margin: 11px 0 8px; color: var(--navy); font-size: 1.45rem; line-height: 1.25; }
+    .activity-card p { margin: 0 0 20px; color: var(--muted); }
+    .activity-card .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+    .activity-status { color: var(--blue); font-size: .9rem; font-weight: 800; }
+
+    .work-section {
+      margin-bottom: 76px;
+      padding: clamp(24px, 4.5vw, 54px);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .work-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .work-header h2 { margin: 5px 0 6px; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.2; letter-spacing: -.04em; }
+    .work-header p { max-width: 700px; margin: 0; color: var(--muted); }
+    .step-chip {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--highlight);
+      color: var(--navy);
+      font-size: .85rem;
+      font-weight: 950;
+      letter-spacing: .08em;
+    }
+
+    .idea-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--hint);
+    }
+    .idea-intro strong { display: block; font-size: 1.2rem; }
+    .idea-intro p { margin: 5px 0 0; color: var(--muted); }
+    .idea-intro img { width: 100%; max-height: 150px; object-fit: contain; }
+    .idea-stage-heading { margin: 26px 0 14px; }
+    .idea-stage-heading span { color: var(--accent); font-size: .86rem; font-weight: 950; letter-spacing: .1em; }
+    .idea-stage-heading h3 { margin: 4px 0 2px; color: var(--navy); font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+    .idea-stage-heading p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .game-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .game-type-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 13px;
+      min-height: 106px;
+      padding: 15px 16px;
+      border: 2px solid var(--divider);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--navy);
+      text-align: left;
+      box-shadow: var(--soft-shadow);
+      transition: translate 150ms ease, box-shadow 150ms ease;
+    }
+    .game-type-card:hover { border-color: rgb(5 149 158 / 52%); translate: 0 -2px; }
+    .game-type-card.selected { border-color: var(--accent); background: var(--support); }
+    .type-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: var(--page);
+      color: var(--blue);
+    }
+    .type-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .type-copy strong { display: block; font-size: 1.04rem; line-height: 1.3; }
+    .type-copy span { display: block; margin-top: 3px; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+    .type-check {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border: 2px solid var(--divider);
+      border-radius: 50%;
+      background: var(--card);
+      color: transparent;
+      font-weight: 950;
+    }
+    .game-type-card.selected .type-check { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .other-type-wrap { margin-top: 12px; }
+    .other-type-card { width: 100%; min-height: 88px; }
+    .custom-type-field {
+      margin-top: 10px;
+      padding: 16px;
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      background: rgb(178 208 210 / 38%);
+    }
+    .custom-type-field label { display: block; margin-bottom: 7px; font-weight: 900; }
+    .custom-type-field p { margin: 7px 0 0; color: var(--muted); font-size: .9rem; }
+    .type-status { min-height: 1.5em; margin: 10px 0 0; color: var(--accent); font-size: .92rem; font-weight: 850; }
+    .idea-mixer-panel { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--divider); }
+    .idea-lock-note { margin: 0 0 13px; padding: 10px 13px; border-radius: 11px; background: var(--page); color: var(--muted); font-size: .92rem; }
+    .idea-lock-note.ready { background: rgb(178 208 210 / 38%); color: var(--navy); }
+    .idea-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .idea-slot {
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+      padding: 20px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      background: var(--page);
+      text-align: center;
+    }
+    .idea-kind { color: var(--accent); font-size: .86rem; font-weight: 950; letter-spacing: .1em; }
+    .idea-slot input.idea-value {
+      flex: 1;
+      min-height: 74px;
+      margin: 13px 0;
+      padding: 10px 12px;
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--navy);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 850;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .idea-slot input.idea-value:disabled { background: rgb(211 216 220 / 32%); color: var(--muted); }
+    .idea-result {
+      margin-top: 14px;
+      padding: 16px 20px;
+      border: 1px solid var(--highlight);
+      border-left: 6px solid var(--highlight);
+      border-radius: var(--radius-md);
+      background: rgb(248 189 11 / 18%);
+      color: var(--navy);
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+    .idea-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 16px; }
+
+    .progress-panel {
+      display: grid;
+      grid-template-columns: auto minmax(140px, 1fr) auto;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--support);
+    }
+    .progress-panel strong { color: var(--navy); }
+    .progress-track { height: 12px; overflow: hidden; border-radius: 999px; background: rgb(255 255 255 / 72%); }
+    .progress-bar { width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width 220ms ease; }
+    .progress-count { color: var(--navy); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+    .plan-idea-summary {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      background: var(--page);
+    }
+    .plan-summary-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .plan-summary-header strong { font-size: 1.05rem; }
+    .plan-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .plan-summary-item { min-width: 0; padding: 11px 12px; border-radius: 11px; background: var(--card); }
+    .plan-summary-item span { display: block; color: var(--accent); font-size: .78rem; font-weight: 950; letter-spacing: .08em; }
+    .plan-summary-item strong { display: block; margin-top: 3px; overflow-wrap: anywhere; font-size: .96rem; line-height: 1.4; }
+
+    .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding: 18px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      background: var(--page);
+    }
+    .field-card:first-child { grid-column: 1 / -1; }
+    .field-number { color: var(--accent); font-size: .82rem; font-weight: 950; letter-spacing: .08em; }
+    .field-card label, .launch-field label { color: var(--navy); font-size: 1.06rem; font-weight: 900; }
+    .field-help { margin: -3px 0 2px; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--divider);
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--navy);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    textarea { min-height: 108px; padding: 12px 13px; resize: vertical; }
+    input[type="text"] { min-height: 48px; padding: 10px 13px; }
+    textarea:focus, input[type="text"]:focus { border-color: var(--accent); outline: 0; box-shadow: 0 0 0 4px rgb(5 149 158 / 14%); }
+    textarea::placeholder, input::placeholder { color: rgb(20 42 62 / 45%); }
+    .example { margin-top: 1px; }
+    .example summary { width: max-content; color: var(--blue); font-size: .9rem; font-weight: 850; cursor: pointer; }
+    .example p { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--hint); color: var(--navy); font-size: .9rem; }
+    .section-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 18px; }
+    .status-text { min-height: 1.5em; margin: 0; color: var(--accent); font-size: .92rem; font-weight: 800; }
+
+    .prompt-workspace {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--divider);
+    }
+    .prompt-workspace h3 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .prompt-workspace > p { margin: 0 0 18px; color: var(--muted); }
+    .prompt-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .prompt-part { padding: 14px; border-radius: 14px; background: var(--support); }
+    .prompt-part:nth-child(2) { background: var(--hint); }
+    .prompt-part:nth-child(4) { background: rgb(248 189 11 / 34%); }
+    .prompt-part strong { display: block; color: var(--navy); }
+    .prompt-part span { display: block; margin-top: 3px; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+    .prompt-area { min-height: 230px; }
+    .privacy-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      background: var(--page);
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .launch-layout { display: grid; grid-template-columns: minmax(300px, .72fr) minmax(0, 1.28fr); gap: 24px; align-items: start; }
+    .launch-form { display: grid; gap: 12px; }
+    .launch-field { padding: 14px; border: 1px solid var(--divider); border-radius: 14px; background: var(--page); }
+    .launch-field label { display: block; margin-bottom: 7px; font-size: .96rem; }
+    .launch-field textarea { min-height: 82px; }
+    .upload-box {
+      padding: 15px;
+      border: 2px dashed var(--support);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .upload-box strong { display: block; margin-bottom: 4px; }
+    .upload-box p { margin: 0 0 10px; color: var(--muted); font-size: .88rem; }
+    .file-input { width: 100%; color: var(--muted); font-size: .9rem; }
+    .file-input::file-selector-button {
+      min-height: 38px;
+      margin-right: 10px;
+      padding: 7px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--support);
+      color: var(--navy);
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .launch-preview-wrap { position: sticky; top: 96px; min-width: 0; }
+    .preview-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .preview-label strong { font-size: 1.04rem; }
+    .preview-label span { color: var(--muted); font-size: .88rem; }
+    #launchCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--divider);
+      border-radius: 18px;
+      background: var(--navy);
+      box-shadow: var(--shadow);
+    }
+    .preview-help { margin: 10px 0 0; color: var(--muted); font-size: .88rem; }
+
+    .reset-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 12px 0 36px;
+      padding: 22px;
+      border: 1px solid rgb(183 69 61 / 22%);
+      border-radius: var(--radius-md);
+      background: var(--card);
+    }
+    .reset-panel strong { display: block; }
+    .reset-panel p { margin: 3px 0 0; color: var(--muted); font-size: .92rem; }
+    footer { padding: 24px 16px 46px; color: var(--muted); text-align: center; font-size: .9rem; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      max-width: min(390px, calc(100% - 40px));
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 14px 38px rgb(20 42 62 / 25%);
+      opacity: 0;
+      translate: 0 14px;
+      pointer-events: none;
+      transition: opacity 180ms ease, translate 180ms ease;
+    }
+    .toast.show { opacity: 1; translate: 0; }
+
+    @media (max-width: 980px) {
+      html { scroll-padding-top: 132px; }
+      .topbar-inner { align-items: flex-start; flex-direction: column; gap: 7px; padding: 12px 0 10px; }
+      .quick-nav { width: 100%; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+      .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 48px; }
+      .hero-visual { min-height: 340px; }
+      .activity-grid { grid-template-columns: 1fr; }
+      .activity-card { min-height: 0; }
+      .game-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .launch-layout { grid-template-columns: 1fr; }
+      .launch-preview-wrap { position: static; }
+    }
+
+    @media (max-width: 760px) {
+      main, .topbar-inner { width: min(calc(100% - 22px), var(--content-width)); }
+      .brand-link { width: 100%; min-width: 0; font-size: .94rem; }
+      .brand-link > span:last-child { min-width: 0; line-height: 1.3; }
+      .nav-link { min-height: 38px; padding: 7px 10px; font-size: .86rem; }
+      .hero { padding: 38px 0 34px; }
+      .hero h1 { font-size: clamp(2.35rem, 13vw, 3.8rem); }
+      .hero-visual { min-height: 280px; padding: 16px; }
+      .activity-overview { padding-bottom: 54px; }
+      .work-section { margin-bottom: 44px; padding: 22px 16px; border-radius: 20px; }
+      .work-header { flex-direction: column-reverse; gap: 10px; margin-bottom: 22px; }
+      .idea-intro { grid-template-columns: 1fr; }
+      .idea-intro img { max-height: 130px; }
+      .idea-grid, .plan-grid { grid-template-columns: 1fr; }
+      .field-card:first-child { grid-column: auto; }
+      .idea-slot { min-height: 205px; }
+      .progress-panel { grid-template-columns: 1fr auto; }
+      .progress-panel .progress-track { grid-column: 1 / -1; grid-row: 2; }
+      .prompt-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reset-panel { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 460px) {
+      body { font-size: 16px; }
+      .hero-actions, .idea-actions, .section-actions { display: grid; grid-template-columns: 1fr; width: 100%; }
+      .button { width: 100%; }
+      .activity-card .button { width: auto; }
+      .activity-card .card-footer { align-items: flex-start; flex-direction: column; }
+      .prompt-parts { grid-template-columns: 1fr; }
+      .game-type-grid, .plan-summary-grid { grid-template-columns: 1fr; }
+      .game-type-card { min-height: 94px; padding: 13px; }
+      .plan-summary-header { align-items: flex-start; flex-direction: column; }
+      .field-card { padding: 14px; }
+      .launch-field { padding: 12px; }
+      .preview-label { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="#home" aria-label="나만의 AI 게임 개발 연구소 홈">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/qclass-logo.png" alt=""></span>
+        <span>나만의 AI 게임 개발 연구소</span>
+      </a>
+      <nav class="quick-nav" aria-label="활동 바로가기">
+        <a class="nav-link" href="#idea-lab">아이디어 조합소</a>
+        <a class="nav-link" href="#game-plan">게임 기획서</a>
+        <a class="nav-link" href="#launch-card">게임 출시카드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">STUDENT GAME LAB</div>
+        <h1 id="hero-title">나만의 <span>AI 게임</span><br>개발 연구소</h1>
+        <p>아이디어부터 게임 출시까지, 나만의 게임을 완성해 보세요!</p>
+        <div class="hero-actions">
+          <a class="button highlight" href="#idea-lab">아이디어 탐색 시작</a>
+          <a class="button ghost" href="#game-plan">기획서 바로 작성</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/illustrations/main-cover.png" alt="">
+      </div>
+    </section>
+
+    <section class="activity-overview" aria-labelledby="activity-title">
+      <div class="section-heading">
+        <div class="eyebrow">3 STEPS</div>
+        <h2 id="activity-title">내 속도에 맞춰 자유롭게 이동해요</h2>
+        <p>어느 활동부터 시작해도 괜찮아요. 작성한 내용은 이 브라우저에 자동으로 저장됩니다.</p>
+      </div>
+      <div class="activity-grid">
+        <article class="activity-card">
+          <span class="step-label">STEP 01</span>
+          <h3>게임 아이디어 조합소</h3>
+          <p>주인공, 장소, 목표를 조합해 게임의 시작점을 찾아봅니다.</p>
+          <div class="card-footer"><span class="activity-status" id="ideaCardStatus">아직 뽑지 않음</span><a class="button small" href="#idea-lab">활동 열기</a></div>
+        </article>
+        <article class="activity-card">
+          <span class="step-label">STEP 02</span>
+          <h3>나만의 게임 기획서</h3>
+          <p>목표, 규칙, 조작 방법을 정리하고 최종 프롬프트를 직접 작성합니다.</p>
+          <div class="card-footer"><span class="activity-status" id="planCardStatus">0 / 7 작성</span><a class="button small" href="#game-plan">활동 열기</a></div>
+        </article>
+        <article class="activity-card">
+          <span class="step-label">STEP 03</span>
+          <h3>나의 게임 출시카드</h3>
+          <p>완성한 게임을 소개하는 16:9 포스터를 만들고 PNG로 저장합니다.</p>
+          <div class="card-footer"><span class="activity-status" id="launchCardStatus">0 / 5 작성</span><a class="button small" href="#launch-card">활동 열기</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="idea-lab" aria-labelledby="idea-title">
+      <div class="work-header">
+        <div>
+          <div class="eyebrow">IDEA MIXER</div>
+          <h2 id="idea-title">게임 아이디어 조합소</h2>
+          <p>막막할 때는 세 가지 요소를 랜덤으로 조합해 보세요. 결과는 시작을 돕는 재료일 뿐, 세부 규칙은 여러분이 직접 정합니다.</p>
+        </div>
+        <span class="step-chip">STEP 01</span>
+      </div>
+
+      <div class="idea-intro">
+        <div><strong>완성된 게임을 자동으로 만드는 기능이 아니에요.</strong><p>마음에 드는 조합을 고른 다음, 기획서에서 게임의 규칙과 재미 요소를 직접 생각해 보세요.</p></div>
+        <img src="assets/illustrations/game-developer-question.png" alt="게임 아이디어를 고민하는 학생 일러스트">
+      </div>
+
+      <div class="idea-stage-heading">
+        <span>먼저 선택해요</span>
+        <h3>어떤 게임을 만들까?</h3>
+        <p>만들고 싶은 게임 유형을 한 가지 선택하세요. 언제든 다시 변경할 수 있습니다.</p>
+      </div>
+      <div class="game-type-grid" role="radiogroup" aria-label="게임 유형 선택">
+        <button class="game-type-card" type="button" data-game-type="shooting" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8M8 7h8M6 14l6-3 6 3-2 7H8l-2-7Z"/></svg></span>
+          <span class="type-copy"><strong>슈팅 게임</strong><span>적군 물리치기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="game-type-card" type="button" data-game-type="avoid" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19 9 5l3 8 3-6 5 12M3 19h18"/></svg></span>
+          <span class="type-copy"><strong>장애물 피하기</strong><span>끝까지 살아남기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="game-type-card" type="button" data-game-type="puzzle" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span>
+          <span class="type-copy"><strong>퍼즐 게임</strong><span>문제 해결하기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="game-type-card" type="button" data-game-type="tycoon" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M7 10h2M15 10h2"/></svg></span>
+          <span class="type-copy"><strong>타이쿤 게임</strong><span>돈을 벌고 성장하기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="game-type-card" type="button" data-game-type="racing" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h14l-2-6H7l-2 6ZM7 11l2-4h6l2 4M8 17v2M16 17v2"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg></span>
+          <span class="type-copy"><strong>레이싱 게임</strong><span>목표 지점 도착하기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <button class="game-type-card" type="button" data-game-type="reaction" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2M7 4l-2 2M17 4l2 2"/></svg></span>
+          <span class="type-copy"><strong>반응속도 게임</strong><span>빠르게 반응하기</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
+      <div class="other-type-wrap">
+        <button class="game-type-card other-type-card" type="button" data-game-type="other" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>
+          <span class="type-copy"><strong>기타 · 나만의 게임</strong><span>보기에 없는 게임도 만들 수 있어요!</span></span><span class="type-check" aria-hidden="true">✓</span>
+        </button>
+        <div class="custom-type-field" id="customTypeField" hidden>
+          <label for="customGameType">내가 만들고 싶은 게임 유형</label>
+          <input id="customGameType" type="text" maxlength="80" placeholder="원하는 게임 유형을 직접 입력하세요.">
+          <p>입력 예시: 공포 탈출 게임, 리듬 게임, 축구 게임, 낚시 게임</p>
+        </div>
+      </div>
+      <p class="type-status" id="typeSelectionStatus" aria-live="polite"></p>
+
+      <div class="idea-mixer-panel" id="ideaMixerPanel">
+        <div class="idea-stage-heading">
+          <span>다음으로 정해요</span>
+          <h3>주인공, 장소, 목표 조합하기</h3>
+          <p>랜덤으로 뽑거나 입력란을 눌러 직접 작성하고 수정할 수 있습니다.</p>
+        </div>
+        <p class="idea-lock-note" id="ideaLockNote">게임 유형을 선택하면 아이디어 조합 기능을 사용할 수 있어요.</p>
+        <div class="idea-grid" id="ideaGrid">
+          <article class="idea-slot">
+            <label class="idea-kind" for="ideaCharacter">주인공</label>
+            <input class="idea-value" id="ideaCharacter" type="text" maxlength="80" data-idea-input="character" placeholder="주인공을 입력하세요" disabled>
+            <button class="button secondary small" type="button" data-draw-idea="character" disabled>주인공 다시 뽑기</button>
+          </article>
+          <article class="idea-slot">
+            <label class="idea-kind" for="ideaPlace">장소</label>
+            <input class="idea-value" id="ideaPlace" type="text" maxlength="80" data-idea-input="place" placeholder="장소를 입력하세요" disabled>
+            <button class="button secondary small" type="button" data-draw-idea="place" disabled>장소 다시 뽑기</button>
+          </article>
+          <article class="idea-slot">
+            <label class="idea-kind" for="ideaGoal">목표</label>
+            <input class="idea-value" id="ideaGoal" type="text" maxlength="120" data-idea-input="goal" placeholder="목표를 입력하세요" disabled>
+            <button class="button secondary small" type="button" data-draw-idea="goal" disabled>목표 다시 뽑기</button>
+          </article>
+        </div>
+        <div class="idea-result" id="ideaSentence" aria-live="polite">게임 유형을 먼저 선택해 주세요.</div>
+        <div class="idea-actions">
+          <button class="button highlight" id="drawAllButton" type="button" disabled>전체 랜덤 뽑기</button>
+          <button class="button" id="useIdeaButton" type="button" disabled>이 아이디어로 게임 만들기</button>
+          <button class="button ghost" id="useOwnIdeaButton" type="button" disabled>내가 생각한 게임으로 만들기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="game-plan" aria-labelledby="plan-title">
+      <div class="work-header">
+        <div>
+          <div class="eyebrow">GAME BLUEPRINT</div>
+          <h2 id="plan-title">나만의 게임 기획서</h2>
+          <p>질문에 하나씩 답하며 게임의 뼈대를 만드세요. 예시는 막힐 때만 열어 보고, 내 게임에 맞게 자유롭게 수정할 수 있습니다.</p>
+        </div>
+        <span class="step-chip">STEP 02</span>
+      </div>
+
+      <div class="plan-idea-summary" aria-label="선택한 게임 아이디어 요약">
+        <div class="plan-summary-header"><strong>현재 선택한 게임 아이디어</strong><a class="button ghost small" href="#idea-lab">게임 유형과 아이디어 변경</a></div>
+        <div class="plan-summary-grid">
+          <div class="plan-summary-item"><span>게임 유형</span><strong id="summaryGameType">선택 전</strong></div>
+          <div class="plan-summary-item"><span>주인공</span><strong id="summaryCharacter">작성 전</strong></div>
+          <div class="plan-summary-item"><span>장소</span><strong id="summaryPlace">작성 전</strong></div>
+          <div class="plan-summary-item"><span>목표</span><strong id="summaryGoal">작성 전</strong></div>
+        </div>
+      </div>
+
+      <div class="progress-panel" aria-label="기획서 작성 진행률">
+        <strong>작성 완료 진행률</strong>
+        <div class="progress-track"><div class="progress-bar" id="planProgressBar"></div></div>
+        <span class="progress-count" id="planProgressText">0 / 7</span>
+      </div>
+
+      <div class="plan-grid" id="planFields">
+        <article class="field-card">
+          <span class="field-number">QUESTION 01</span>
+          <label for="planName">게임 이름은 무엇인가요?</label>
+          <p class="field-help">게임의 분위기와 목표가 떠오르는 짧고 기억하기 쉬운 이름을 적어 보세요.</p>
+          <input id="planName" type="text" maxlength="60" data-plan="name" placeholder="예: 우주 고양이의 별빛 모험">
+          <details class="example"><summary>작성 예시 보기</summary><p>붕어빵을 지켜라!</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 02</span>
+          <label for="planType">어떤 게임을 만들고 싶나요?</label>
+          <p class="field-help">게임 종류와 플레이어가 해야 할 가장 중요한 일을 설명해 보세요.</p>
+          <textarea id="planType" maxlength="300" data-plan="type" placeholder="예: 떨어지는 장애물을 피하며 오래 살아남는 게임"></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>도둑에게서 붕어빵을 지키는 방어 게임</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 03</span>
+          <label for="planSetting">누가 등장하고 어디에서 진행되나요?</label>
+          <p class="field-help">주인공, 적이나 친구, 게임의 장소를 함께 적어 보세요.</p>
+          <textarea id="planSetting" maxlength="300" data-plan="setting" placeholder="예: 로봇 주인공이 미래 도시에서 외계인을 만나요."></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>겨울 시장의 붕어빵 가게 주인과 붕어빵을 훔치는 도둑</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 04</span>
+          <label for="planControls">게임은 어떻게 조작하나요?</label>
+          <p class="field-help">사용할 키와 그 키를 눌렀을 때 일어나는 행동을 적어 보세요.</p>
+          <textarea id="planControls" maxlength="300" data-plan="controls" placeholder="예: 방향키로 이동하고 스페이스바로 점프해요."></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>방향키로 이동하고 스페이스바로 공격한다.</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 05</span>
+          <label for="planScore">어떻게 점수를 얻나요?</label>
+          <p class="field-help">어떤 행동에 몇 점을 줄지 구체적인 숫자와 함께 정해 보세요.</p>
+          <textarea id="planScore" maxlength="300" data-plan="score" placeholder="예: 별을 하나 모을 때마다 10점을 얻어요."></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>도둑 한 명을 막을 때마다 10점을 얻는다.</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 06</span>
+          <label for="planOutcomes">언제 이기고 언제 실패하나요?</label>
+          <p class="field-help">승리 조건과 실패 조건을 각각 한 가지 이상 적어 보세요.</p>
+          <textarea id="planOutcomes" maxlength="300" data-plan="outcomes" placeholder="예: 100점이면 승리하고, 목숨 3개를 모두 잃으면 실패해요."></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>100점이면 승리하고, 붕어빵 3개를 잃으면 실패한다.</p></details>
+        </article>
+        <article class="field-card">
+          <span class="field-number">QUESTION 07</span>
+          <label for="planFun">나만의 재미 요소는 무엇인가요?</label>
+          <p class="field-help">아이템, 특수 능력, 난이도 변화처럼 다시 플레이하고 싶게 만드는 요소를 적어 보세요.</p>
+          <textarea id="planFun" maxlength="300" data-plan="fun" placeholder="예: 황금 별을 먹으면 5초 동안 무적이 돼요."></textarea>
+          <details class="example"><summary>작성 예시 보기</summary><p>황금 붕어빵을 먹으면 5초 동안 무적이 된다.</p></details>
+        </article>
+      </div>
+
+      <div class="section-actions">
+        <button class="button" id="copyPlanButton" type="button">기획서 내용 복사</button>
+        <a class="button secondary" href="#launch-card">출시카드로 이동</a>
+        <p class="status-text" id="planCopyStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="prompt-workspace">
+        <h3>최종 게임 제작 프롬프트</h3>
+        <p>기획서를 참고해 아래 네 가지 요소가 잘 드러나도록 직접 작성하세요. 완성된 프롬프트는 자동으로 생성되지 않습니다.</p>
+        <div class="prompt-parts" aria-label="프롬프트 작성 참고 요소">
+          <div class="prompt-part"><strong>역할</strong><span>AI가 어떤 전문가처럼 도와주면 좋을까요?</span></div>
+          <div class="prompt-part"><strong>목표</strong><span>어떤 게임을 만들고 싶은가요?</span></div>
+          <div class="prompt-part"><strong>조건</strong><span>조작, 점수, 승리와 실패 규칙은 무엇인가요?</span></div>
+          <div class="prompt-part"><strong>출력 형식</strong><span>실행 가능한 게임으로 무엇을 만들어 달라고 할까요?</span></div>
+        </div>
+        <label for="finalPrompt"><strong>내가 직접 작성하는 프롬프트</strong></label>
+        <textarea class="prompt-area" id="finalPrompt" maxlength="3000" placeholder="예: 너는 게임 개발자야. 내가 기획한 게임을 실행 가능한 형태로 만들어 줘..." aria-describedby="promptHelp"></textarea>
+        <div class="section-actions">
+          <button class="button" id="copyPromptButton" type="button">최종 프롬프트 복사</button>
+          <p class="status-text" id="promptCopyStatus" aria-live="polite"></p>
+        </div>
+        <p class="privacy-note" id="promptHelp">복사한 프롬프트는 회사의 별도 AI 게임 제작 프로그램에서 사용하세요. 이 페이지는 실제 AI 게임을 생성하거나 내용을 외부로 전송하지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="work-section" id="launch-card" aria-labelledby="launch-title">
+      <div class="work-header">
+        <div>
+          <div class="eyebrow">GAME RELEASE</div>
+          <h2 id="launch-title">나의 게임 출시카드</h2>
+          <p>기획서에서 불러온 내용을 실제 완성한 게임에 맞게 수정하고, 친구들에게 보여 줄 게임 소개 포스터를 완성하세요.</p>
+        </div>
+        <span class="step-chip">STEP 03</span>
+      </div>
+
+      <div class="launch-layout">
+        <div class="launch-form" id="launchFields">
+          <div class="launch-field"><label for="launchDeveloper">개발자 이름 또는 닉네임</label><input id="launchDeveloper" type="text" maxlength="40" data-launch="developer" placeholder="예: 코딩냥이"></div>
+          <div class="launch-field"><label for="launchName">게임 이름</label><input id="launchName" type="text" maxlength="60" data-launch="name" placeholder="게임 이름을 입력하세요."></div>
+          <div class="launch-field"><label for="launchTagline">게임 한 줄 소개</label><textarea id="launchTagline" maxlength="120" data-launch="tagline" placeholder="친구가 궁금해할 한 줄 소개를 적어 보세요."></textarea></div>
+          <div class="launch-field"><label for="launchControls">조작 방법</label><textarea id="launchControls" maxlength="160" data-launch="controls" placeholder="사용하는 키와 행동을 적어 보세요."></textarea></div>
+          <div class="launch-field"><label for="launchGoal">게임 목표</label><textarea id="launchGoal" maxlength="160" data-launch="goal" placeholder="플레이어가 달성해야 할 목표를 적어 보세요."></textarea></div>
+          <div class="upload-box">
+            <strong>게임 화면 첨부 <span style="font-weight:700;color:var(--muted)">(선택)</span></strong>
+            <p>직접 만든 게임 화면을 캡처해 넣을 수 있어요. 첨부하지 않으면 기본 일러스트가 표시됩니다.</p>
+            <input class="file-input" id="gameScreenshot" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="uploadStatus">
+            <div class="section-actions">
+              <button class="button ghost small" id="removeScreenshotButton" type="button">첨부 이미지 제거</button>
+              <p class="status-text" id="uploadStatus" aria-live="polite"></p>
+            </div>
+          </div>
+          <button class="button secondary" id="syncLaunchButton" type="button">기획서 내용 다시 불러오기</button>
+        </div>
+
+        <div class="launch-preview-wrap">
+          <div class="preview-label"><strong>출시카드 실시간 미리보기</strong><span>16:9 · 1600 × 900 px</span></div>
+          <canvas id="launchCanvas" width="1600" height="900" aria-label="게임 출시카드 미리보기"></canvas>
+          <p class="preview-help">긴 문장은 카드 안에 들어오도록 자동으로 줄바꿈되고 글자 크기가 조정됩니다.</p>
+        </div>
+      </div>
+
+      <div class="section-actions">
+        <button class="button highlight" id="downloadCardButton" type="button">출시카드 PNG 이미지 저장</button>
+        <button class="button" id="copyLaunchButton" type="button">출시카드 내용 복사</button>
+        <a class="button ghost" href="#game-plan">이전 단계로 돌아가기</a>
+        <p class="status-text" id="launchActionStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="reset-panel" aria-label="작성 내용 초기화 안내">
+      <div><strong>공용 컴퓨터를 사용했나요?</strong><p>수업이 끝난 뒤에는 개인정보와 작성 내용이 남지 않도록 전체 초기화를 눌러 주세요.</p></div>
+      <button class="button danger" id="resetAllButton" type="button">전체 작성 내용 초기화</button>
+    </aside>
+  </main>
+
+  <footer>로그인 없이 사용할 수 있으며, 작성 내용과 첨부 이미지는 현재 브라우저에만 저장되고 외부로 전송되지 않습니다.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'vibeCodingStudentLab.v1';
+    const commonGoals = ['장애물 피하기', '아이템 모으기', '30초 동안 살아남기', '적군 물리치기', '목표 지점 도착하기', '최대한 많은 점수 얻기'];
+    const gameTypes = {
+      shooting: { label: '슈팅 게임', description: '적군 물리치기', goals: ['적군 10마리 물리치기', '보스 물리치기', '100점 달성하기', '적군의 공격에서 살아남기'] },
+      avoid: { label: '장애물 피하기', description: '끝까지 살아남기', goals: ['30초 동안 살아남기', '장애물 20개 피하기', '안전한 장소에 도착하기', '최대한 오래 살아남기'] },
+      puzzle: { label: '퍼즐 게임', description: '문제 해결하기', goals: ['같은 그림 맞추기', '미로 탈출하기', '블록 맞추기', '제한 시간 안에 문제 해결하기'] },
+      tycoon: { label: '타이쿤 게임', description: '돈을 벌고 성장하기', goals: ['돈 1,000원 벌기', '가게 성장시키기', '손님 20명에게 물건 판매하기', '새로운 아이템 구매하기'] },
+      racing: { label: '레이싱 게임', description: '목표 지점 도착하기', goals: ['결승선에 도착하기', '제한 시간 안에 완주하기', '장애물을 피하며 달리기', '최고 기록 달성하기'] },
+      reaction: { label: '반응속도 게임', description: '빠르게 반응하기', goals: ['빠르게 버튼 누르기', '움직이는 목표물 맞히기', '제한 시간 안에 아이템 선택하기', '최고 반응속도 기록 달성하기'] },
+      other: { label: '기타 · 나만의 게임', description: '직접 정하는 게임', goals: commonGoals }
+    };
+    const ideaOptions = {
+      character: ['고양이', '좀비', '로봇', '외계인', '공룡', '햄스터', '닌자', '펭귄', '마법사', '붕어빵 가게 주인'],
+      place: ['우주', '학교', '무인도', '놀이공원', '편의점', '바닷속', '미래 도시', '마법의 숲', '사막', '얼음 왕국']
+    };
+    const planLabels = {
+      name: '게임 이름',
+      type: '게임 종류와 목표',
+      setting: '등장인물과 장소',
+      controls: '조작 방법',
+      score: '점수 획득 방법',
+      outcomes: '승리와 실패 조건',
+      fun: '나만의 재미 요소'
+    };
+    const launchLabels = {
+      developer: '개발자',
+      name: '게임 이름',
+      tagline: '게임 한 줄 소개',
+      controls: '조작 방법',
+      goal: '게임 목표'
+    };
+    const emptyState = () => ({
+      gameType: { id: '', custom: '' },
+      idea: { character: '', place: '', goal: '' },
+      ideaLinked: { type: '', setting: '' },
+      plan: { name: '', type: '', setting: '', controls: '', score: '', outcomes: '', fun: '' },
+      prompt: '',
+      launch: { developer: '', name: '', tagline: '', controls: '', goal: '' },
+      launchAuto: { name: '', tagline: '', controls: '', goal: '' },
+      screenshot: ''
+    });
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved || typeof saved !== 'object') return emptyState();
+        const base = emptyState();
+        return {
+          ...base,
+          ...saved,
+          gameType: { ...base.gameType, ...saved.gameType },
+          idea: { ...base.idea, ...saved.idea },
+          ideaLinked: { ...base.ideaLinked, ...saved.ideaLinked },
+          plan: { ...base.plan, ...saved.plan },
+          launch: { ...base.launch, ...saved.launch },
+          launchAuto: { ...base.launchAuto, ...saved.launchAuto }
+        };
+      } catch {
+        return emptyState();
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = 0;
+    let drawTimer = 0;
+    let isDrawingIdeas = false;
+    let posterImage = null;
+    const defaultPosterImage = new Image();
+    defaultPosterImage.src = 'assets/illustrations/game-release.png';
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+    const clean = value => String(value ?? '').trim();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showToast('저장 공간이 부족합니다. 첨부 이미지를 제거한 뒤 다시 시도해 주세요.');
+        console.error(error);
+      }
+    }
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function randomItem(items, previous = '') {
+      if (items.length < 2) return items[0];
+      let next = items[Math.floor(Math.random() * items.length)];
+      while (next === previous) next = items[Math.floor(Math.random() * items.length)];
+      return next;
+    }
+
+    function selectedGameTypeLabel() {
+      if (state.gameType.id === 'other') return clean(state.gameType.custom);
+      return gameTypes[state.gameType.id]?.label || '';
+    }
+
+    function isGameTypeComplete() {
+      return Boolean(state.gameType.id && (state.gameType.id !== 'other' || clean(state.gameType.custom)));
+    }
+
+    function ideaOptionsFor(part) {
+      if (part === 'goal') return gameTypes[state.gameType.id]?.goals || commonGoals;
+      return ideaOptions[part];
+    }
+
+    function refreshIdeaControls() {
+      const typeReady = isGameTypeComplete();
+      const ideaReady = Object.values(state.idea).every(clean);
+      $$('[data-game-type]').forEach(card => { card.disabled = isDrawingIdeas; });
+      $('#customGameType').disabled = isDrawingIdeas;
+      $$('[data-idea-input]').forEach(input => { input.disabled = !typeReady || isDrawingIdeas; });
+      $$('[data-draw-idea], #drawAllButton').forEach(button => { button.disabled = !typeReady || isDrawingIdeas; });
+      $('#useOwnIdeaButton').disabled = !typeReady || isDrawingIdeas;
+      $('#useIdeaButton').disabled = !typeReady || !ideaReady || isDrawingIdeas;
+    }
+
+    function renderGameType() {
+      $$('[data-game-type]').forEach(card => {
+        const selected = card.dataset.gameType === state.gameType.id;
+        card.classList.toggle('selected', selected);
+        card.setAttribute('aria-checked', String(selected));
+      });
+      const isOther = state.gameType.id === 'other';
+      $('#customTypeField').hidden = !isOther;
+      $('#customGameType').value = state.gameType.custom || '';
+      const typeReady = isGameTypeComplete();
+      if (!state.gameType.id) {
+        $('#typeSelectionStatus').textContent = '게임 유형을 하나 선택해 주세요.';
+      } else if (isOther && !typeReady) {
+        $('#typeSelectionStatus').textContent = '원하는 게임 유형을 직접 입력하면 선택이 완료됩니다.';
+      } else {
+        $('#typeSelectionStatus').textContent = `선택 완료: ${selectedGameTypeLabel()}`;
+      }
+      const lockNote = $('#ideaLockNote');
+      lockNote.classList.toggle('ready', typeReady);
+      lockNote.textContent = !typeReady
+        ? '게임 유형을 선택하면 아이디어 조합 기능을 사용할 수 있어요.'
+        : isOther
+          ? '목표를 직접 입력하거나 공통 목표 목록에서 랜덤으로 뽑을 수 있어요.'
+          : `${selectedGameTypeLabel()}에 어울리는 목표 목록에서 랜덤으로 뽑습니다.`;
+      $('[data-draw-idea="goal"]').textContent = isOther ? '공통 목표 다시 뽑기' : '목표 다시 뽑기';
+      refreshIdeaControls();
+      renderPlanIdeaSummary();
+    }
+
+    function selectGameType(typeId) {
+      if (!gameTypes[typeId]) return;
+      state.gameType.id = typeId;
+      saveState();
+      renderGameType();
+      renderIdea();
+      updateDashboard();
+      if (typeId === 'other') window.setTimeout(() => $('#customGameType').focus(), 50);
+    }
+
+    function drawIdeas(parts) {
+      if (!isGameTypeComplete()) {
+        showToast('게임 유형을 먼저 선택해 주세요.');
+        return;
+      }
+      clearInterval(drawTimer);
+      isDrawingIdeas = true;
+      refreshIdeaControls();
+      let ticks = 0;
+      drawTimer = window.setInterval(() => {
+        parts.forEach(part => {
+          const preview = randomItem(ideaOptionsFor(part));
+          document.getElementById(`idea${part[0].toUpperCase()}${part.slice(1)}`).value = preview;
+        });
+        ticks += 1;
+        if (ticks < 7) return;
+        clearInterval(drawTimer);
+        parts.forEach(part => { state.idea[part] = randomItem(ideaOptionsFor(part), state.idea[part]); });
+        isDrawingIdeas = false;
+        renderIdea();
+        saveState();
+        updateDashboard();
+      }, 85);
+    }
+
+    function renderIdea() {
+      $('#ideaCharacter').value = state.idea.character || '';
+      $('#ideaPlace').value = state.idea.place || '';
+      $('#ideaGoal').value = state.idea.goal || '';
+      const typeReady = isGameTypeComplete();
+      const complete = Object.values(state.idea).every(clean);
+      $('#ideaSentence').textContent = !typeReady
+        ? '게임 유형을 먼저 선택해 주세요.'
+        : complete
+          ? `‘${selectedGameTypeLabel()}’ · 주인공은 ‘${state.idea.character}’, 무대는 ‘${state.idea.place}’, 목표는 ‘${state.idea.goal}’인 게임입니다.`
+          : '랜덤으로 뽑거나 입력란에 직접 작성해 아이디어를 완성해 보세요.';
+      refreshIdeaControls();
+      renderPlanIdeaSummary();
+    }
+
+    function renderPlanIdeaSummary() {
+      $('#summaryGameType').textContent = selectedGameTypeLabel() || '선택 전';
+      $('#summaryCharacter').textContent = clean(state.idea.character) || '작성 전';
+      $('#summaryPlace').textContent = clean(state.idea.place) || '작성 전';
+      $('#summaryGoal').textContent = clean(state.idea.goal) || '작성 전';
+    }
+
+    function linkedIdeaValues() {
+      if (!isGameTypeComplete() || !Object.values(state.idea).every(clean)) return { type: '', setting: '' };
+      return {
+        type: `게임 유형: ${selectedGameTypeLabel()} / 목표: ${state.idea.goal}`,
+        setting: `주인공: ${state.idea.character} / 장소: ${state.idea.place}`
+      };
+    }
+
+    function useRandomIdea() {
+      if (!isGameTypeComplete() || !Object.values(state.idea).every(clean)) {
+        showToast('게임 유형과 주인공, 장소, 목표를 모두 완성해 주세요.');
+        return;
+      }
+      const linked = linkedIdeaValues();
+      for (const key of ['type', 'setting']) {
+        if (!clean(state.plan[key]) || state.plan[key] === state.ideaLinked[key]) state.plan[key] = linked[key];
+      }
+      state.ideaLinked = linked;
+      fillPlanFields();
+      syncLaunchFromPlan(false);
+      saveState();
+      updateAll();
+      showToast('선택한 게임 유형과 아이디어를 기획서에 연결했습니다.');
+      scrollToSection('game-plan');
+    }
+
+    function useOwnIdea() {
+      saveState();
+      updateAll();
+      showToast('기획서에 내 아이디어를 직접 작성해 보세요.');
+      scrollToSection('game-plan');
+      window.setTimeout(() => $('#planName').focus({ preventScroll: true }), 450);
+    }
+
+    function fillPlanFields() {
+      $$('[data-plan]').forEach(field => { field.value = state.plan[field.dataset.plan] || ''; });
+      $('#finalPrompt').value = state.prompt || '';
+    }
+
+    function planText() {
+      const ideaSummary = [
+        `선택한 게임 유형: ${selectedGameTypeLabel() || '(선택 전)'}`,
+        `주인공: ${clean(state.idea.character) || '(작성 전)'}`,
+        `장소: ${clean(state.idea.place) || '(작성 전)'}`,
+        `목표: ${clean(state.idea.goal) || '(작성 전)'}`
+      ].join('\n');
+      return ['나만의 게임 기획서', ideaSummary, ...Object.entries(planLabels).map(([key, label], index) => `${index + 1}. ${label}\n${clean(state.plan[key]) || '(작성 전)'}`)].join('\n\n');
+    }
+
+    function launchText() {
+      return ['나의 게임 출시카드', ...Object.entries(launchLabels).map(([key, label]) => `${label}: ${clean(state.launch[key]) || '(작성 전)'}`)].join('\n');
+    }
+
+    async function copyText(text, statusElement, successMessage) {
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        copied = document.execCommand('copy');
+        helper.remove();
+      }
+      statusElement.textContent = copied ? successMessage : '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.';
+      if (copied) showToast(successMessage);
+    }
+
+    function launchMapping() {
+      return {
+        name: clean(state.plan.name),
+        tagline: clean(state.plan.type),
+        controls: clean(state.plan.controls),
+        goal: clean(state.plan.type)
+      };
+    }
+
+    function syncLaunchFromPlan(force) {
+      const nextAuto = launchMapping();
+      for (const key of Object.keys(nextAuto)) {
+        if (force || !clean(state.launch[key]) || state.launch[key] === state.launchAuto[key]) state.launch[key] = nextAuto[key];
+      }
+      state.launchAuto = nextAuto;
+      fillLaunchFields();
+      drawLaunchCard();
+      updateDashboard();
+    }
+
+    function fillLaunchFields() {
+      $$('[data-launch]').forEach(field => { field.value = state.launch[field.dataset.launch] || ''; });
+    }
+
+    function updateDashboard() {
+      const ideaCount = Object.values(state.idea).filter(clean).length;
+      const planCount = Object.values(state.plan).filter(clean).length;
+      const launchCount = Object.values(state.launch).filter(clean).length;
+      $('#ideaCardStatus').textContent = !isGameTypeComplete()
+        ? '게임 유형 선택 필요'
+        : ideaCount === 3 ? '아이디어 조합 완료' : `${ideaCount} / 3 작성`;
+      $('#planCardStatus').textContent = `${planCount} / 7 작성`;
+      $('#launchCardStatus').textContent = `${launchCount} / 5 작성`;
+      $('#planProgressText').textContent = `${planCount} / 7`;
+      $('#planProgressBar').style.width = `${(planCount / 7) * 100}%`;
+    }
+
+    function roundedRect(ctx, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + width, y, x + width, y + height, r);
+      ctx.arcTo(x + width, y + height, x, y + height, r);
+      ctx.arcTo(x, y + height, x, y, r);
+      ctx.arcTo(x, y, x + width, y, r);
+      ctx.closePath();
+    }
+
+    function splitLongToken(ctx, token, maxWidth) {
+      const chunks = [];
+      let chunk = '';
+      for (const character of token) {
+        const test = chunk + character;
+        if (chunk && ctx.measureText(test).width > maxWidth) {
+          chunks.push(chunk);
+          chunk = character;
+        } else {
+          chunk = test;
+        }
+      }
+      if (chunk) chunks.push(chunk);
+      return chunks;
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const paragraphs = String(text || '').split(/\n/);
+      const lines = [];
+      paragraphs.forEach((paragraph, paragraphIndex) => {
+        const rawTokens = paragraph.trim() ? paragraph.trim().split(/\s+/) : [''];
+        const tokens = rawTokens.flatMap(token => ctx.measureText(token).width > maxWidth ? splitLongToken(ctx, token, maxWidth) : [token]);
+        let line = '';
+        tokens.forEach(token => {
+          const test = line ? `${line} ${token}` : token;
+          if (line && ctx.measureText(test).width > maxWidth) {
+            lines.push(line);
+            line = token;
+          } else {
+            line = test;
+          }
+        });
+        if (line || !paragraph.trim()) lines.push(line);
+        if (paragraphIndex < paragraphs.length - 1 && lines.at(-1) !== '') lines.push('');
+      });
+      return lines;
+    }
+
+    function fitText(ctx, text, maxWidth, maxHeight, options = {}) {
+      const { maxSize = 56, minSize = 16, weight = 800, lineRatio = 1.2 } = options;
+      let selected = { size: minSize, lines: [], lineHeight: minSize * lineRatio };
+      for (let size = maxSize; size >= minSize; size -= 1) {
+        ctx.font = `${weight} ${size}px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+        const lines = wrapText(ctx, text, maxWidth);
+        const lineHeight = size * lineRatio;
+        selected = { size, lines, lineHeight };
+        if (lines.length * lineHeight <= maxHeight) break;
+      }
+      return selected;
+    }
+
+    function drawFittedText(ctx, text, x, y, maxWidth, maxHeight, options = {}) {
+      const fitted = fitText(ctx, text, maxWidth, maxHeight, options);
+      ctx.font = `${options.weight || 800} ${fitted.size}px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+      ctx.fillStyle = options.color || '#142A3E';
+      ctx.textBaseline = 'top';
+      fitted.lines.forEach((line, index) => ctx.fillText(line, x, y + index * fitted.lineHeight));
+      return fitted;
+    }
+
+    function drawImageContain(ctx, image, x, y, width, height, cover = false) {
+      if (!image?.naturalWidth) return;
+      const scale = cover ? Math.max(width / image.naturalWidth, height / image.naturalHeight) : Math.min(width / image.naturalWidth, height / image.naturalHeight);
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      ctx.save();
+      roundedRect(ctx, x, y, width, height, 28);
+      ctx.clip();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x, y, width, height);
+      ctx.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+      ctx.restore();
+    }
+
+    function drawInfoCard(ctx, label, value, x, y, width, height, background) {
+      ctx.fillStyle = background;
+      roundedRect(ctx, x, y, width, height, 22);
+      ctx.fill();
+      ctx.fillStyle = '#05959E';
+      ctx.font = '900 21px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.fillText(label, x + 24, y + 18);
+      drawFittedText(ctx, value || '아직 작성하지 않았어요.', x + 24, y + 52, width - 48, height - 66, { maxSize: 27, minSize: 15, weight: 750, lineRatio: 1.22, color: '#142A3E' });
+    }
+
+    function drawLaunchCard() {
+      const canvas = $('#launchCanvas');
+      const ctx = canvas.getContext('2d');
+      const data = state.launch;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#142A3E';
+      ctx.fillRect(0, 0, 1600, 900);
+
+      ctx.fillStyle = '#05959E';
+      ctx.beginPath();
+      ctx.arc(1515, 80, 190, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#F8BD0B';
+      ctx.beginPath();
+      ctx.arc(75, 870, 145, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#B2D0D2';
+      ctx.fillRect(0, 0, 1600, 18);
+
+      ctx.fillStyle = '#B2D0D2';
+      ctx.font = '900 22px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.fillText('AI GAME RELEASE CARD', 76, 62);
+
+      const developer = clean(data.developer) || '나만의 게임 개발자';
+      let developerSize = 22;
+      ctx.font = `850 ${developerSize}px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+      while (developerSize > 12 && ctx.measureText(developer).width > 486) {
+        developerSize -= 1;
+        ctx.font = `850 ${developerSize}px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif`;
+      }
+      const developerWidth = Math.max(180, Math.min(534, ctx.measureText(developer).width + 48));
+      const developerX = 1524 - developerWidth;
+      ctx.fillStyle = '#F8BD0B';
+      roundedRect(ctx, developerX, 52, developerWidth, 46, 23);
+      ctx.fill();
+      ctx.fillStyle = '#142A3E';
+      ctx.textAlign = 'center';
+      ctx.fillText(developer, developerX + developerWidth / 2, 62 + (22 - developerSize) / 2);
+      ctx.textAlign = 'left';
+
+      drawFittedText(ctx, clean(data.name) || '나의 게임 이름', 76, 140, 850, 205, { maxSize: 76, minSize: 36, weight: 950, lineRatio: 1.08, color: '#FFFFFF' });
+      drawFittedText(ctx, clean(data.tagline) || '게임의 매력을 한 문장으로 소개해 보세요.', 80, 374, 835, 145, { maxSize: 32, minSize: 18, weight: 700, lineRatio: 1.32, color: '#B2D0D2' });
+
+      drawInfoCard(ctx, 'CONTROLS · 조작 방법', clean(data.controls), 74, 560, 856, 126, '#FFFFFF');
+      drawInfoCard(ctx, 'GOAL · 게임 목표', clean(data.goal), 74, 706, 856, 126, '#F9E0C7');
+
+      ctx.fillStyle = '#FFFFFF';
+      roundedRect(ctx, 984, 136, 540, 620, 32);
+      ctx.fill();
+      const selectedImage = posterImage?.naturalWidth ? posterImage : defaultPosterImage;
+      drawImageContain(ctx, selectedImage, 1008, 160, 492, 500, Boolean(posterImage));
+      ctx.fillStyle = '#142A3E';
+      ctx.font = '900 23px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(posterImage ? 'MY GAME SCREEN' : 'MY GAME PREVIEW', 1254, 690);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 18px "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif';
+      ctx.fillText('Made with ideas, testing, and AI vibe coding.', 1000, 808);
+    }
+
+    function loadPosterImage(dataUrl = state.screenshot) {
+      posterImage = null;
+      if (!dataUrl) {
+        $('#uploadStatus').textContent = '';
+        drawLaunchCard();
+        return;
+      }
+      const image = new Image();
+      image.onload = () => {
+        posterImage = image;
+        $('#uploadStatus').textContent = '첨부한 게임 화면이 카드에 표시됩니다.';
+        drawLaunchCard();
+      };
+      image.onerror = () => {
+        state.screenshot = '';
+        saveState();
+        $('#uploadStatus').textContent = '이미지를 불러오지 못해 기본 일러스트를 사용합니다.';
+        drawLaunchCard();
+      };
+      image.src = dataUrl;
+    }
+
+    function resizeUploadedImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = reject;
+          image.onload = () => {
+            const scale = Math.min(1, 1600 / image.naturalWidth, 900 / image.naturalHeight);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', .84));
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleScreenshot(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        $('#uploadStatus').textContent = 'PNG, JPG, WEBP 이미지 파일을 선택해 주세요.';
+        event.target.value = '';
+        return;
+      }
+      $('#uploadStatus').textContent = '이미지를 준비하고 있습니다.';
+      try {
+        state.screenshot = await resizeUploadedImage(file);
+        saveState();
+        loadPosterImage();
+        showToast('게임 화면을 출시카드에 넣었습니다.');
+      } catch {
+        $('#uploadStatus').textContent = '이미지를 불러오지 못했습니다. 다른 파일을 선택해 주세요.';
+      }
+    }
+
+    function safeFileName(value) {
+      return (clean(value) || '나의-게임-출시카드').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-').slice(0, 60);
+    }
+
+    function downloadLaunchCard() {
+      drawLaunchCard();
+      const canvas = $('#launchCanvas');
+      const saveBlob = blob => {
+        if (!blob) {
+          $('#launchActionStatus').textContent = '이미지를 만들지 못했습니다. 다시 시도해 주세요.';
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${safeFileName(state.launch.name)}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+        $('#launchActionStatus').textContent = '1600 × 900 PNG 이미지를 저장했습니다.';
+        showToast('출시카드 PNG 저장을 시작했습니다.');
+      };
+      try {
+        canvas.toBlob(saveBlob, 'image/png');
+      } catch (error) {
+        console.error(error);
+        $('#launchActionStatus').textContent = '브라우저 보안 설정으로 저장할 수 없습니다. GitHub Pages에서 다시 시도해 주세요.';
+      }
+    }
+
+    function updateAll() {
+      renderGameType();
+      renderIdea();
+      updateDashboard();
+      drawLaunchCard();
+    }
+
+    function resetAll() {
+      const confirmed = window.confirm('랜덤 아이디어, 기획서, 프롬프트, 출시카드와 첨부 이미지를 모두 지울까요? 이 작업은 되돌릴 수 없습니다.');
+      if (!confirmed) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = emptyState();
+      posterImage = null;
+      fillPlanFields();
+      fillLaunchFields();
+      $('#gameScreenshot').value = '';
+      $('#uploadStatus').textContent = '';
+      $('#planCopyStatus').textContent = '';
+      $('#promptCopyStatus').textContent = '';
+      $('#launchActionStatus').textContent = '';
+      updateAll();
+      showToast('이 브라우저의 작성 내용을 모두 초기화했습니다.');
+      scrollToSection('home');
+    }
+
+    $$('[data-game-type]').forEach(card => card.addEventListener('click', () => selectGameType(card.dataset.gameType)));
+    $('#customGameType').addEventListener('input', event => {
+      state.gameType.custom = event.target.value;
+      saveState();
+      renderGameType();
+      renderIdea();
+      updateDashboard();
+    });
+    $$('[data-idea-input]').forEach(input => input.addEventListener('input', () => {
+      state.idea[input.dataset.ideaInput] = input.value;
+      saveState();
+      renderIdea();
+      updateDashboard();
+    }));
+    $$('[data-draw-idea]').forEach(button => button.addEventListener('click', () => drawIdeas([button.dataset.drawIdea])));
+    $('#drawAllButton').addEventListener('click', () => drawIdeas(['character', 'place', 'goal']));
+    $('#useIdeaButton').addEventListener('click', useRandomIdea);
+    $('#useOwnIdeaButton').addEventListener('click', useOwnIdea);
+
+    $$('[data-plan]').forEach(field => field.addEventListener('input', () => {
+      state.plan[field.dataset.plan] = field.value;
+      syncLaunchFromPlan(false);
+      saveState();
+      updateDashboard();
+    }));
+    $('#finalPrompt').addEventListener('input', event => { state.prompt = event.target.value; saveState(); });
+
+    $$('[data-launch]').forEach(field => field.addEventListener('input', () => {
+      state.launch[field.dataset.launch] = field.value;
+      saveState();
+      updateDashboard();
+      drawLaunchCard();
+    }));
+
+    $('#copyPlanButton').addEventListener('click', () => copyText(planText(), $('#planCopyStatus'), '기획서 내용을 복사했습니다.'));
+    $('#copyPromptButton').addEventListener('click', () => {
+      const value = clean(state.prompt);
+      if (!value) {
+        $('#promptCopyStatus').textContent = '먼저 최종 프롬프트를 작성해 주세요.';
+        return;
+      }
+      copyText(value, $('#promptCopyStatus'), '최종 프롬프트를 복사했습니다.');
+    });
+    $('#copyLaunchButton').addEventListener('click', () => copyText(launchText(), $('#launchActionStatus'), '출시카드 내용을 복사했습니다.'));
+    $('#syncLaunchButton').addEventListener('click', () => {
+      syncLaunchFromPlan(true);
+      saveState();
+      showToast('기획서 내용을 출시카드에 다시 불러왔습니다.');
+    });
+    $('#gameScreenshot').addEventListener('change', handleScreenshot);
+    $('#removeScreenshotButton').addEventListener('click', () => {
+      state.screenshot = '';
+      posterImage = null;
+      $('#gameScreenshot').value = '';
+      $('#uploadStatus').textContent = '첨부 이미지를 제거했습니다.';
+      saveState();
+      drawLaunchCard();
+    });
+    $('#downloadCardButton').addEventListener('click', downloadLaunchCard);
+    $('#resetAllButton').addEventListener('click', resetAll);
+
+    defaultPosterImage.addEventListener('load', drawLaunchCard);
+    defaultPosterImage.addEventListener('error', drawLaunchCard);
+
+    fillPlanFields();
+    syncLaunchFromPlan(false);
+    fillLaunchFields();
+    loadPosterImage();
+    updateAll();
+    saveState();
+  </script>
+</body>
+</html>
